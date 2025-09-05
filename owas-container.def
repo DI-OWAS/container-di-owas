@@ -166,6 +166,7 @@ From: debian:bookworm
     /spack/bin/spack -e owas add py-torchvision
     /spack/bin/spack -e owas add py-onnx
     /spack/bin/spack -e owas add py-onnxscript
+    /spack/bin/spack -e owas add py-tqdm
     /spack/bin/spack -e owas concretize
     /spack/bin/spack -e owas fetch
     /spack/bin/spack -e owas install -v -j $(( $(nproc) / 2 ))

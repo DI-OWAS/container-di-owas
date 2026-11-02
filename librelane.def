@@ -33,7 +33,7 @@ From: ubuntu:22.04
     . $HOME/.nix-profile/etc/profile.d/nix.sh
 
     # now provide librelane (officially recommended way)
-    LIBRELANE_VERSION="3.0.17" # lets see how stable this version is...
+    LIBRELANE_VERSION="3.1.0.dev4" # lets see how stable this version is...
     NIX_URL="github:librelane/librelane/${LIBRELANE_VERSION}#devShells.x86_64-linux.default"
     nix build ${NIX_URL}
     if [[ "$APPTAINER_BIND" == *"/nix_build_cache"* ]]; then

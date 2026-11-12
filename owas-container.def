@@ -7,13 +7,10 @@ From: debian:bookworm
     librelane.img /librelane.img
     librelane.def /librelane.def
     librelane /usr/local/bin/librelane
-    ghdl.img /ghdl.img
-    ghdl /usr/local/bin/ghdl
     spack_owas /spack_owas
 
 %post -c /bin/bash
     chmod +x /usr/local/bin/librelane
-    chmod +x /usr/local/bin/ghdl
 
     apt-get update
     apt install -o DPkg::Options::=--force-confold -y wget
@@ -159,7 +156,7 @@ From: debian:bookworm
     /spack/bin/spack env create owas
     /spack/bin/spack -e owas add verilator
     /spack/bin/spack -e owas add doxygen +graphviz
-    # TODO: add ghdl, iverilog/icarus, cross compiler via spack
+    # TODO: add iverilog/icarus, cross compiler via spack
     /spack/bin/spack -e owas add py-spice ^ngspice+cider+openmp+osdi
     /spack/bin/spack -e owas add py-pytest
     /spack/bin/spack -e owas add py-pylint

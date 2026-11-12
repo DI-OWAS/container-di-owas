@@ -159,6 +159,8 @@ From: debian:bookworm
     /spack/bin/spack -e owas add doxygen +graphviz
     # TODO: add iverilog/icarus, cross compiler via spack
     /spack/bin/spack -e owas add py-spice ^ngspice+cider+openmp+osdi
+    /spack/bin/spack -e owas add py-spice@1.6: ^ngspice@=42+cider+openmp+osdi
+    /spack/bin/spack -e owas add py-tqdm
     /spack/bin/spack -e owas add py-pytest
     /spack/bin/spack -e owas add py-pylint
     /spack/bin/spack -e owas add py-pycodestyle

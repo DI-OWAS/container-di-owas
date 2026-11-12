@@ -11,9 +11,9 @@ class PySpice(PythonPackage):
     simulators"""
 
     homepage = "https://pyspice.fabrice-salvaire.fr"
-    pypi = "pyspice/PySpice-1.5.tar.gz"
+    git = "https://github.com/PySpice-org/PySpice"
 
-    version("1.5", sha256="d28448accad98959e0f5932af8736e90a1f3f9ff965121c6881d24cdfca23d22")
+    version("1.6", commit="b4774f7e703face99baedfd4bf8b9229e28cc607")
 
     depends_on("py-setuptools", type="build")
 

@@ -39,6 +39,7 @@ From: debian:bookworm
         gcc             \
         g++             \
         g++-11          \
+        gdb             \
         gfortran        \
         gfortran-11     \
         make            \

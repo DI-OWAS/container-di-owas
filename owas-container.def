@@ -80,14 +80,14 @@ From: debian:bookworm
 	qemu-system-riscv32
 
     # install some binary standalone riscv toolchain
-    XPACK_VERSION_CC=14.2.0-3
+    XPACK_VERSION_CC=15.2.0-1
     wget https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v${XPACK_VERSION_CC}/xpack-riscv-none-elf-gcc-${XPACK_VERSION_CC}-linux-x64.tar.gz
     mkdir -p /opt/riscv-none-elf-gcc
     tar -zxf ./xpack-riscv-none-elf-gcc-${XPACK_VERSION_CC}-linux-x64.tar.gz -C /opt/riscv-none-elf-gcc --strip-components=1
     rm ./xpack-riscv-none-elf-gcc-${XPACK_VERSION_CC}-linux-x64.tar.gz
 
     # install some binary standalone version of qemu for riscv
-    XPACK_VERSION_QEMU=8.2.6-1
+    XPACK_VERSION_QEMU=9.2.4-1
     wget https://github.com/xpack-dev-tools/qemu-riscv-xpack/releases/download/v${XPACK_VERSION_QEMU}/xpack-qemu-riscv-${XPACK_VERSION_QEMU}-linux-x64.tar.gz
     mkdir -p /opt/qemu-riscv
     tar -zxf ./xpack-qemu-riscv-${XPACK_VERSION_QEMU}-linux-x64.tar.gz -C /opt/qemu-riscv --strip-components=1

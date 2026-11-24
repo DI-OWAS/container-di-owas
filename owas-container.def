@@ -82,6 +82,13 @@ From: debian:bookworm
         graphviz        \
 	qemu-system-riscv32
 
+    # install sv2v for eFPGA flow (also added to PATH below)
+    SV2V_VERSION=0.0.13
+    wget https://github.com/zachjs/sv2v/releases/download/v${SV2V_VERSION}/sv2v-Linux.zip
+    mkdir -p /opt
+    unzip ./sv2v-Linux.zip -d /opt
+    rm ./sv2v-Linux.zip
+
     # install some binary standalone riscv toolchain
     XPACK_VERSION_CC=15.2.0-1
     wget https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v${XPACK_VERSION_CC}/xpack-riscv-none-elf-gcc-${XPACK_VERSION_CC}-linux-x64.tar.gz
@@ -184,4 +191,4 @@ From: debian:bookworm
     export SPACK_DISABLE_LOCAL_CONFIG=1
     export SPACK_USER_CONFIG_PATH=/dev/null
     . /spack_owas.sh
-    export PATH=/opt/riscv-none-elf-gcc/bin:/opt/qemu-riscv/bin:$PATH
+    export PATH=/opt/riscv-none-elf-gcc/bin:/opt/qemu-riscv/bin:/opt/sv2v-Linux:$PATH

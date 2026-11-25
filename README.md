@@ -21,4 +21,4 @@ apptainer build owas.img owas-container.def
 oras pull docker-registry.ebrains.eu/brainscales/owas/2026-11-24_1.img
 ```
 
-Please check the [collection of common problems](https://github.com/electronicvisions/chip-di-owas/blob/main/doc/CommonProblems.md) in case you encounter any issue during the build.
+Please check the [collection of common problems](https://github.com/di-owas/chip-di-owas/blob/main/doc/CommonProblems.md) in case you encounter any issue during the build.

@@ -15,4 +15,10 @@ https://apptainer.org/docs/admin/latest/installation.html
 apptainer build owas.img owas-container.def
 ```
 
-Please check the [collection of common problems](https://gerrit.bioai.eu/plugins/gitiles/chip-di-owas/+/refs/heads/main/doc/CommonProblems.md) in case you encounter any issue during the build.
+## Downloading
+
+```shell
+oras pull docker-registry.ebrains.eu/brainscales/owas/2026-11-24_1.img
+```
+
+Please check the [collection of common problems](https://github.com/electronicvisions/chip-di-owas/blob/main/doc/CommonProblems.md) in case you encounter any issue during the build.

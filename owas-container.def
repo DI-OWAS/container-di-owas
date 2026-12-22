@@ -71,7 +71,6 @@ From: debian:bookworm
         libtool         \
         perl            \
         klayout         \
-        iverilog        \
         binutils-riscv64-unknown-elf \
         gcc-riscv64-linux-gnu        \
         g++-riscv64-linux-gnu        \
@@ -90,6 +89,21 @@ From: debian:bookworm
     mkdir -p /opt
     unzip ./sv2v-Linux.zip -d /opt
     rm ./sv2v-Linux.zip
+
+    # install iverilog
+    IVERILOG_VERSION=13_0
+    IVERILOG_SHA256=c897bbfa9848688982c6d5c30529fc29d68df0b9ff22ffa73bad89db73a7ce49
+    wget -O iverilog-${IVERILOG_VERSION}.tar.gz \
+        https://github.com/steveicarus/iverilog/archive/refs/tags/v${IVERILOG_VERSION}.tar.gz
+    echo "${IVERILOG_SHA256}  iverilog-${IVERILOG_VERSION}.tar.gz" | sha256sum -c -
+    tar -xzf iverilog-${IVERILOG_VERSION}.tar.gz
+    pushd iverilog-${IVERILOG_VERSION} >/dev/null
+    sh ./autoconf.sh
+    ./configure --prefix=/usr/local
+    make -j $(nproc)
+    make install
+    popd >/dev/null
+    rm -rf iverilog-${IVERILOG_VERSION} iverilog-${IVERILOG_VERSION}.tar.gz
 
     # install some binary standalone riscv toolchain
     XPACK_VERSION_CC=15.2.0-1
@@ -110,7 +124,7 @@ From: debian:bookworm
     pushd riscv-isa-sim >/dev/null
     autoreconf -i
     ./configure --prefix=/usr/local --with-target=riscv-none-elf
-    make
+    make -j $(nproc)
     make install
     popd >/dev/null
 
@@ -120,7 +134,7 @@ From: debian:bookworm
     pushd riscv-pk >/dev/null
     mkdir -p build && pushd build >/dev/null
     ../configure --prefix=/usr/local --host=riscv-none-elf --with-arch=rv32ic_zicsr_zifencei
-    make
+    make -j $(nproc)
     make install
     popd >/dev/null
     popd >/dev/null

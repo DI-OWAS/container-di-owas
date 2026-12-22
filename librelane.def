@@ -8,10 +8,14 @@ From: ubuntu:22.04
     mkdir ${APPTAINER_ROOTFS}/usr/local/share/pdk
 
 %post -c /bin/bash
+    export FAKEROOTDONTTRYCHOWN=1
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99no-sandbox
     apt-get update -y
     apt-get install -o DPkg::Options::=--force-confold -y -q --reinstall \
+        fakeroot
+    fakeroot apt-get install -o DPkg::Options::=--force-confold -y -q --reinstall \
         curl xz-utils git manpages
-    apt-get clean
+    fakeroot apt-get clean
     rm -rf /var/lib/apt/lists/*
 
     # single-user nix install

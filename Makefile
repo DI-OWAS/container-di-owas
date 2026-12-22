@@ -5,4 +5,4 @@ ghdl.img:
 
 %.img : %.def
 	$(ECHO) ### building $@ from $< ###
-	@SINGULARITY_BIND="" APPTAINER_BIND="" apptainer build --fakeroot $@ $<
+	@SINGULARITY_BIND="" APPTAINER_BIND="" apptainer build --fakeroot --ignore-fakeroot-command $@ $<

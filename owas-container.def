@@ -12,11 +12,13 @@ From: debian:bookworm
     spack_owas /spack_owas
 
 %post -c /bin/bash
+    export FAKEROOTDONTTRYCHOWN=1
     chmod +x /usr/local/bin/librelane
     chmod +x /usr/local/bin/ghdl
 
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99no-sandbox
     apt-get update
-    apt install -o DPkg::Options::=--force-confold -y wget
+    apt install -o DPkg::Options::=--force-confold -y wget fakeroot
 
     # apptainer for embedded efabless/openlane container, other stuff for spack
     APPTAINER_VERSION=1.5.3
@@ -31,7 +33,7 @@ From: debian:bookworm
     # disable setuid for nested containers (by default)
     sed -i 's/^\(allow setuid\s*=\s*\)yes/\1no/' /etc/apptainer/apptainer.conf
 
-    apt install -o DPkg::Options::=--force-confold -y \
+    fakeroot apt install -o DPkg::Options::=--force-confold -y \
         fuse3           \
         curl            \
         git             \
